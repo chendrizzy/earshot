@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Earshot">
+  <rect width="128" height="128" rx="28" fill="#171513"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 40h30c8 0 12 5 16 12" stroke="#e7a06a" stroke-width="8"/>
+    <path d="M20 64h46" stroke="#3ecfb2" stroke-width="8"/>
+    <path d="M20 88h30c8 0 12-5 16-12" stroke="#f4efe6" stroke-width="8"/>
+    <path d="M84 28c20 7 26 22 26 36s-6 29-26 36c-7 2-14-2-14-9V37c0-7 7-11 14-9z" stroke="#f4efe6" stroke-width="7"/>
+    <path d="M88 48c9 5 12 12 12 16s-3 11-12 16" stroke="#e7a06a" stroke-width="6"/>
+  </g>
+</svg>
