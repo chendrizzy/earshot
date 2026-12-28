@@ -1,0 +1,76 @@
+[
+ {
+  "evidence_id": "ev_fe298eca40bbe6e943bb863b5ea5d05e9810e69e31fef395a7a2522724726132",
+  "operation": "compare_functions",
+  "provider": {
+   "id": "rea-function-comparison",
+   "version": "1"
+  },
+  "parameters": {
+   "left_evidence_id": "ev_948541bcb64c09a39e0bfb6814f80fa3c195a85e4377d35840db76e641e52ea2",
+   "right_evidence_id": "ev_a54f67f4a11b76e61f77819b0c14f4d40e2bd0c959d86ef7e6fe7207e4e2935c"
+  },
+  "normalized_result": {
+   "status": "changed",
+   "function_match": {
+    "status": "matched",
+    "method": "symbol",
+    "left_name": "earshot_render::CanaryAU::reset",
+    "right_name": "earshot_render::CanaryAU::reset"
+   },
+   "left_subject_sha256": "b68e775c191cf012680dbbd7e36325fe8b7391002530762b04dd311bbfc8b94d",
+   "right_subject_sha256": "b973f850fa51e4aa06ea554ad491671d29614f361284338c7b978c234475db9f",
+   "summary": {
+    "unchanged": 4,
+    "changed": 2,
+    "unknown": 2
+   },
+   "changed_dimensions": [
+    "pseudocode",
+    "assembly"
+   ],
+   "unknown_dimensions": [
+    "calls",
+    "references"
+   ]
+  },
+  "_note": "trimmed from the rea 6.10.1 compare_functions result of 2026-11-30 (limitations and per-dimension digests dropped; no decompiled text was ever in it)"
+ },
+ {
+  "evidence_id": "ev_9ddd813d320f5adfefe01fcf47b66a57f9b9a5625ba2aaf72358b871b3301dbb",
+  "operation": "compare_functions",
+  "provider": {
+   "id": "rea-function-comparison",
+   "version": "1"
+  },
+  "parameters": {
+   "left_evidence_id": "ev_2b345dc4d576dab6e17031e698ab7943219b1647cd2360e716826739ee26e21f",
+   "right_evidence_id": "ev_b3848253b7bf63aba550b33e4118d8427a64cabaa0b7800ace9af191f4123f48"
+  },
+  "normalized_result": {
+   "status": "changed",
+   "function_match": {
+    "status": "matched",
+    "method": "symbol",
+    "left_name": "closure #1 in earshot_render.CanaryAU.internalRenderBlock.getter",
+    "right_name": "closure #1 in earshot_render.CanaryAU.internalRenderBlock.getter"
+   },
+   "left_subject_sha256": "b68e775c191cf012680dbbd7e36325fe8b7391002530762b04dd311bbfc8b94d",
+   "right_subject_sha256": "b973f850fa51e4aa06ea554ad491671d29614f361284338c7b978c234475db9f",
+   "summary": {
+    "unchanged": 4,
+    "changed": 2,
+    "unknown": 2
+   },
+   "changed_dimensions": [
+    "pseudocode",
+    "assembly"
+   ],
+   "unknown_dimensions": [
+    "calls",
+    "references"
+   ]
+  },
+  "_note": "trimmed from the rea 6.10.1 compare_functions result of 2026-11-30 (limitations and per-dimension digests dropped; no decompiled text was ever in it)"
+ }
+]

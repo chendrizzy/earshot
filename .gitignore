@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Swift capture helper
+capture/.build/
+*.wav
+.DS_Store
+.ruff_cache/
+tests/corpus/
+.pytest_cache/
+
+# Third-party apps and extensions for reverse engineering (not ours to redistribute)
+CHECKHERE/
+# Agent operational state
+.omc/
+.claude/
+tone_blind/

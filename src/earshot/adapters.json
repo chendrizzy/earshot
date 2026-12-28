@@ -1,0 +1,13 @@
+{
+  "schema": "earshot.adapters/1",
+  "adapters": [
+    {
+      "adapter": "rea",
+      "version": "1",
+      "capabilities": ["claim_source", "explainer_hook", "static_diff"],
+      "entry": "earshot.adapter_rea",
+      "tested_with": "rea-agents 6.10.1",
+      "evidence_sink": "none: rea rejects earshot-built bundles (spike 2026-11-29); the agent joins by subject.sha256"
+    }
+  ]
+}

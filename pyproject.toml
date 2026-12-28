@@ -1,0 +1,48 @@
+[project]
+name = "earshot"
+version = "0.4.0"
+description = "Give coding agents ears: capture macOS app audio and get listening facts (MCP + CLI)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "chendrizzy" }]
+requires-python = ">=3.13"
+dependencies = [
+    "mcp[cli]>=2.3.0",
+    "numpy>=2.5.5",
+    "pyloudnorm>=0.2.0",
+    "scipy>=1.18.1",
+    "soundfile>=0.14.0",
+]
+
+[project.urls]
+Repository = "https://github.com/chendrizzy/earshot"
+
+[project.scripts]
+earshot = "earshot.cli:main"
+earshot-mcp = "earshot.server:main"
+
+[build-system]
+requires = ["uv_build>=0.11.16,<0.12.0"]
+build-backend = "uv_build"
+
+[project.optional-dependencies]
+# test-only reference implementations (independent f0 tracker); never a runtime dependency
+test-ref = [
+    "librosa>=0.11.0",
+]
+tone = [
+    "torch>=2.15.0",
+    "transformers>=5.27.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+# only this project's tests: not the corpus audio, research output, the Swift package, the extension or tabtap
+testpaths = ["tests"]
+markers = ["heldout: held-out gate points (spec v0.4 section 3.2): never tuned on, read once"]
+norecursedirs = ["tests/corpus", "CHECKHERE", ".omc", "capture", "extension", "tabtap", ".venv", "node_modules"]

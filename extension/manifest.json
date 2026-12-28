@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "earshot tab audio",
+  "version": "0.3.0",
+  "description": "Streams one browser tab's audio to the local earshot daemon (127.0.0.1 only) so agents can analyse it.",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw0ZjDBj6xOVnv4k07gEkAqTiJXFqSomyRzKk1+l8H0VwElv6BOb9WNIcsG865fH04PSJVAbpbrJh3N6Uf39NVb61K/OxnLT5b4T+cEwRKl91freBrBFsG+bLWYJPBqa4tchgaOzB+3oO/meA5zhRb/kHNfJJiV4alXIO4/RsOV7Pg2CgN5F4TwaDavo0+oYY20TX9w3xodhynWfes7hhZR0kmPYVCkxLnP2xw1aKPuZ7mWvse71KF4hgCrG2EVSY8vezUFIMJEVcDLnx7sr9uXjNfe1F6TfhT20j4fdFEpmyu7yKWSRm96lWpZ712oKW7qA7wUytmRGl5bLnkPNNvwIDAQAB",
+  "permissions": [
+    "tabs",
+    "tabCapture",
+    "offscreen",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "hook.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "relay.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "match_about_blank": true
+    }
+  ],
+  "action": {
+    "default_title": "earshot: this tab's output, volume and lock (opening it also allows tab capture here)",
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "Open the earshot panel (also allows tab capture of this tab)"
+    }
+  }
+}

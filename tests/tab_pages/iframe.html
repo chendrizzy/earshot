@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>cross-origin iframe</title>
+<p>The tone plays inside a cross-origin iframe; the top frame is silent.</p>
+<script>
+const q = new URLSearchParams(location.search);
+const fr = document.createElement('iframe');
+fr.src = `http://127.0.0.1:${q.get('port')}/tone.html?f=${q.get('f') || 1500}`;
+fr.allow = 'autoplay';
+document.body.appendChild(fr);
+</script>

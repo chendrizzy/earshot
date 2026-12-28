@@ -1,0 +1,5 @@
+<!doctype html><title>tone b</title><body><button id=go onclick="startTone()" style="font-size:40px">play 660</button>
+<script>
+// Starts only when startTone() is called, so tabtap can be injected first.
+function startTone(){const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.frequency.value=660;g.gain.value=0.05;o.connect(g).connect(c.destination);o.start();c.resume();window.ctx=c;}
+</script>

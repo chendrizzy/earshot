@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>earshot media elements</title>
+<!-- Two <audio> elements played directly (no Web Audio): `a` same-origin (tone.wav?f=<fa>), `x` from ?xo=<origin>
+     without a crossorigin attribute, so its data is tainted (cross-origin, no CORS). Both start muted: the test
+     unmutes them only after both are seen on BlackHole 16ch. `x` is played by the test after the route. `c`: silence
+     with a one-sample spike every 0.25 s (timing marks), muted and paused until a test plays it. -->
+<audio id="a" loop autoplay muted></audio>
+<audio id="x" loop muted></audio>
+<audio id="c" loop muted></audio>
+<script>
+const q = new URLSearchParams(location.search);
+a.src = `tone.wav?f=${q.get('fa')}&s=40`;
+x.src = `${q.get('xo')}/tone.wav?f=${q.get('fx')}&s=40`;
+c.src = 'tone.wav?f=0&s=40&k=0.25';
+</script>

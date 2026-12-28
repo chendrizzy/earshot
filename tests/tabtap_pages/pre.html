@@ -1,0 +1,5 @@
+<!doctype html><title>pre</title><body><button id=go onclick="ctx.resume()" style="font-size:40px">play 660 (context made at load)</button>
+<script>
+// AudioContext + graph built at load, BEFORE tabtap is injected; the button only resumes it.
+const ctx=new AudioContext(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=660;g.gain.value=0.05;o.connect(g).connect(ctx.destination);o.start();
+</script>

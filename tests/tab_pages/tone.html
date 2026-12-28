@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>earshot tone</title>
+<script>
+// Web Audio oscillator at ?f=<Hz> (default 440), gain ?g. ?sr=<Hz> runs the context at that rate (default: the
+// device rate). ?f2=<Hz> adds a second context at the device rate playing f2 (a tab whose sources disagree on rate).
+// The test browser runs with --disable-audio-output and --autoplay-policy=no-user-gesture-required, so this
+// starts without a click and is never heard.
+const q = new URLSearchParams(location.search);
+const f = +(q.get('f') || 440), sr = +(q.get('sr') || 0), f2 = +(q.get('f2') || 0);
+document.title = `tone ${f}`;
+function play(ctx, freq) {
+  const osc = new OscillatorNode(ctx, { frequency: freq });
+  const g = new GainNode(ctx, { gain: +(q.get('g') ?? 0.3) });
+  osc.connect(g).connect(ctx.destination);
+  osc.start();
+  ctx.resume();
+  return g;
+}
+const ctx = sr ? new AudioContext({ sampleRate: sr }) : new AudioContext();
+const g = play(ctx, f); // the tests set g.gain (the mute test starts silent and raises it)
+const ctx2 = f2 ? new AudioContext() : null;
+if (ctx2) play(ctx2, f2);
+</script>

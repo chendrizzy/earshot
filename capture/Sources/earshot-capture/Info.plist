@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>com.soundboard.earshot-capture</string>
+    <key>CFBundleName</key>
+    <string>earshot-capture</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>earshot records app or system audio locally so your coding agent can analyze what it sounds like. Audio never leaves this Mac.</string>
+</dict>
+</plist>
