@@ -18,6 +18,8 @@ BlackHole, or any virtual audio device, can move sound into a lane. It does not 
 
 One short call can record several lanes over the same time window. Each lane comes back as its own clip. A quiet lane is a result, not a failure. A lane only helps if the sound is actually on that path.
 
+A demo can play the mixed sound to the system output and keep a copy of each source in its own lane. You hear one mix. Each lane still returns its own peak. Do not use the time gap between lanes as proof. A device with no input cannot be read.
+
 A plug-in check is different. `render_plugin` renders the named plug-in to audio in a helper process. That file is its own lane. It does not have to play through the speakers. The helper is not a security sandbox. Load only plug-ins you trust.
 
 ## Requirements
