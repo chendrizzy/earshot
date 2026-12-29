@@ -1,6 +1,7 @@
 """earshot MCP server (stdio): lets an agent capture macOS audio and get measured facts back."""
 from __future__ import annotations
 
+import subprocess
 
 from mcp.server import MCPServer
 
@@ -57,6 +58,14 @@ def _run(fn, *a, **kw) -> str:
         return core.to_json({"ok": True, **fn(*a, **kw)})
     except core.EarshotError as e:
         return core.to_json({"ok": False, "error": str(e)})
+    except subprocess.TimeoutExpired:
+        return core.to_json({"ok": False, "error": (
+            "A helper timed out and gave no result. Answer the System Audio Recording prompt if macOS showed one. "
+            "Or open System Settings > Privacy & Security > Screen & System Audio Recording and allow Earshot. "
+            "Then try the capture again.")})
+    except subprocess.SubprocessError as e:
+        return core.to_json({"ok": False, "error": (
+            f"A helper failed ({type(e).__name__}: {e}). Answer the System Audio Recording prompt if macOS showed one.")})
     except (ValueError, OSError) as e:  # e.g. a file soundfile cannot read, a measurement the analysis refuses
         return core.to_json({"ok": False, "error": f"{type(e).__name__}: {e}"})
 

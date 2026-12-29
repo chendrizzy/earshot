@@ -82,13 +82,36 @@ def with_capture_meta(res: dict) -> dict:
 def _helper(*args: str, timeout: float) -> dict:
     if not HELPER.exists():
         raise EarshotError(f"capture helper not built: {HELPER}. Run `swift build -c release` in capture/.")
-    p = subprocess.run([str(HELPER), *args], capture_output=True, text=True, timeout=timeout)
+    try:
+        p = subprocess.run([str(HELPER), *args], capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        raise EarshotError(
+            f"The capture helper did not finish within {timeout:.0f} seconds and gave no result. "
+            "Answer the System Audio Recording prompt if macOS showed one. "
+            "Or open System Settings > Privacy & Security > Screen & System Audio Recording and allow Earshot. "
+            "Then try the capture again."
+        ) from e
+    except OSError as e:
+        raise EarshotError(
+            f"The capture helper could not start ({e}). Install the Earshot helpers. "
+            "Answer the System Audio Recording prompt if macOS showed one."
+        ) from e
     try:
         out = json.loads(p.stdout)
     except json.JSONDecodeError:
-        raise EarshotError(f"capture helper failed: {p.stderr.strip() or p.stdout.strip()}")
+        detail = p.stderr.strip() or p.stdout.strip()
+        if not detail:
+            raise EarshotError(
+                "The capture helper failed and gave no reason. "
+                "Answer the System Audio Recording prompt if macOS showed one. "
+                "Or open System Settings > Privacy & Security > Screen & System Audio Recording and allow Earshot."
+            )
+        raise EarshotError(f"The capture helper failed: {detail}")
     if not out.get("ok"):
-        raise EarshotError(out.get("error", "capture failed"))
+        err = out.get("error") or ""
+        if not str(err).strip():
+            raise EarshotError("The capture helper failed and gave no reason. Answer the System Audio Recording prompt if macOS showed one.")
+        raise EarshotError(str(err))
     return silence_null(out)
 
 
