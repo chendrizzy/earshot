@@ -19,6 +19,11 @@ CLIP_DIR = Path(os.environ.get("EARSHOT_CLIPS", Path.home() / "Library/Applicati
 _REPO_HELPER = Path(__file__).resolve().parents[2] / "capture/.build/release/earshot-capture"
 HELPER = resolve_helper("EARSHOT_CAPTURE_BIN", "earshot-capture", _REPO_HELPER)
 MAX_SECONDS = 600
+CAPTURE_PERMISSION_HELP = (
+    "Answer the System Audio Recording prompt if macOS showed one. "
+    "Or open System Settings > Privacy & Security > Screen & System Audio Recording and allow Earshot. "
+    "Then try the capture again."
+)
 
 
 class EarshotError(Exception):
@@ -82,13 +87,29 @@ def with_capture_meta(res: dict) -> dict:
 def _helper(*args: str, timeout: float) -> dict:
     if not HELPER.exists():
         raise EarshotError(f"capture helper not built: {HELPER}. Run `swift build -c release` in capture/.")
-    p = subprocess.run([str(HELPER), *args], capture_output=True, text=True, timeout=timeout)
+    try:
+        p = subprocess.run([str(HELPER), *args], capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        raise EarshotError(
+            f"The capture helper did not finish within {timeout:.0f} seconds and gave no result. "
+            + CAPTURE_PERMISSION_HELP
+        ) from e
+    except OSError as e:
+        raise EarshotError(
+            f"The capture helper could not start ({e}). Install the Earshot helpers. {CAPTURE_PERMISSION_HELP}"
+        ) from e
     try:
         out = json.loads(p.stdout)
     except json.JSONDecodeError:
-        raise EarshotError(f"capture helper failed: {p.stderr.strip() or p.stdout.strip()}")
+        detail = p.stderr.strip() or p.stdout.strip()
+        if not detail:
+            raise EarshotError(f"The capture helper failed and gave no reason. {CAPTURE_PERMISSION_HELP}")
+        raise EarshotError(f"The capture helper failed: {detail}. {CAPTURE_PERMISSION_HELP}")
     if not out.get("ok"):
-        raise EarshotError(out.get("error", "capture failed"))
+        err = out.get("error") or ""
+        if not str(err).strip():
+            raise EarshotError(f"The capture helper failed and gave no reason. {CAPTURE_PERMISSION_HELP}")
+        raise EarshotError(str(err))
     return silence_null(out)
 
 
